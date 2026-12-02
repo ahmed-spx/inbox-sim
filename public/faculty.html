@@ -1,1 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Inbox Simulator - Faculty CMS</title>
+
+    <link rel="stylesheet" href="facultyStyleSheet.css">
+    <script src="faculty.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>Inbox Simulator</h1>
+        <p>Faculty Content Management System</p>
+    </header>
+
+    <main>
+
+        <!-- Faculty Login -->
+        <section class="box">
+            <h2>1. Faculty Login</h2>
+
+            <input id="username" placeholder="Username" value="prof">
+
+            <input id="password" type="password" placeholder="Password" value="password">
+
+            <button onclick="login()">Log In</button>
+            <button onclick="logout()">Log Out</button>
+
+            <p id="who">Not logged in</p>
+        </section>
+
+        <!-- Simulation Management -->
+        <section class="box">
+            <h2>2. Simulation Management</h2>
+
+            <div class="form-row">
+                <input id="simTitle" placeholder="Simulation title">
+
+                <input id="simDescription" placeholder="Description">
+
+                <button onclick="createSim()">Create</button>
+                <button onclick="listSims()">List Simulations</button>
+            </div>
+
+            <div class="form-row">
+                <input id="simId" type="number" placeholder="Simulation ID">
+
+                <button onclick="viewSim()">View</button>
+
+                <button class="delete-button" onclick="deleteSim()">
+                    Delete
+                </button>
+            </div>
+
+            <div class="form-row">
+                <input id="simNewTitle" placeholder="New title">
+
+                <input id="simNewDescription" placeholder="New description">
+
+                <input id="simFirstMessage" type="number" placeholder="First message ID">
+
+                <button onclick="updateSim()">Update</button>
+            </div>
+        </section>
+
+        <!-- Scoring Categories -->
+        <section class="box">
+            <h2>3. Scoring Categories</h2>
+
+            <input id="catSim" type="number" placeholder="Simulation ID">
+
+            <input id="catName" placeholder="Category name">
+
+            <button onclick="addCategory()">Add Category</button>
+        </section>
+
+        <!-- Message Management -->
+        <section class="box">
+            <h2>4. Message Management</h2>
+
+            <div class="form-row">
+                <input id="msgSim" type="number" placeholder="Simulation ID">
+
+                <input id="msgSender" placeholder="Sender name">
+
+                <input id="msgSenderTitle" placeholder="Sender title">
+
+                <input id="msgSubject" placeholder="Subject">
+
+                <textarea id="msgBody" placeholder="Message body"></textarea>
+
+                <button onclick="addMessage()">Add Message</button>
+            </div>
+
+            <div class="form-row">
+                <input id="msgId" type="number" placeholder="Message ID">
+
+                <input id="msgNewSubject" placeholder="New subject">
+
+                <textarea id="msgNewBody" placeholder="New message body"></textarea>
+
+                <button onclick="updateMessage()">Update</button>
+
+                <button class="delete-button" onclick="deleteMessage()">
+                    Delete
+                </button>
+            </div>
+        </section>
+
+        <!-- Response Management -->
+        <section class="box">
+            <h2>5. Response Management</h2>
+
+            <div class="form-row">
+                <input id="respMsg" type="number" placeholder="Message ID">
+
+                <input id="respText" placeholder="Answer text">
+
+                <input id="respNext" type="number" placeholder="Next message ID">
+
+                <input id="respScores" placeholder="Scores: 1:10, 2:-5">
+
+                <button onclick="addResponse()">Add Response</button>
+            </div>
+
+            <div class="form-row">
+                <input id="respId" type="number" placeholder="Response ID">
+
+                <input id="respNewText" placeholder="New answer text">
+
+                <input id="respNewNext" type="number" placeholder="New next message ID">
+
+                <input id="respNewScores" placeholder="New scores">
+
+                <button onclick="updateResponse()">Update</button>
+
+                <button class="delete-button" onclick="deleteResponse()">
+                    Delete
+                </button>
+            </div>
+
+            <p>
+                Leave the next message ID blank when creating a
+                response that ends the simulation.
+            </p>
+
+            <p>
+                Score format: category ID followed by points.
+                Example: 1:10, 2:-5.
+            </p>
+        </section>
+
+        <!-- Class Sections -->
+        <section class="box">
+            <h2>6. Class Sections</h2>
+
+            <div class="form-row">
+                <input id="secName" placeholder="Section name">
+
+                <button onclick="createSection()">
+                    Create Section
+                </button>
+
+                <button onclick="listSections()">
+                    List Sections
+                </button>
+            </div>
+
+            <div class="form-row">
+                <input id="secId" type="number" placeholder="Section ID">
+
+                <input id="secStudents" placeholder="Student IDs: 2, 3">
+
+                <button onclick="addStudents()">
+                    Add Students
+                </button>
+            </div>
+
+            <div class="form-row">
+                <input id="removeStudentId" type="number" placeholder="Student ID">
+
+                <button class="delete-button" onclick="removeStudent()">
+                    Remove Student
+                </button>
+            </div>
+        </section>
+
+        <!-- Assignments -->
+        <section class="box">
+            <h2>7. Assignments</h2>
+
+            <div class="form-row">
+                <input id="asgSim" type="number" placeholder="Simulation ID">
+
+                <input id="asgSec" type="number" placeholder="Section ID">
+
+                <input id="asgTitle" placeholder="Assignment title">
+            </div>
+
+            <div class="form-row">
+                <label for="asgStart">Start date:</label>
+                <input id="asgStart" type="datetime-local">
+
+                <label for="asgDue">Due date:</label>
+                <input id="asgDue" type="datetime-local">
+
+                <input id="asgGrade" type="number" placeholder="Maximum grade" value="100">
+            </div>
+
+            <button onclick="createAssignment()">
+                Create Assignment
+            </button>
+
+            <button onclick="listAssignments()">
+                List Section Assignments
+            </button>
+        </section>
+
+        <!-- Results -->
+        <section class="box">
+            <h2>8. Student Results</h2>
+
+            <input id="resAsg" type="number" placeholder="Assignment ID" value="1">
+
+            <button onclick="showResults()">Show Results</button>
+
+            <div id="resultsTable" class="table-container"></div>
+        </section>
+
+        <!-- Attempt History -->
+        <section class="box">
+            <h2>9. Attempt History</h2>
+
+            <input id="attemptId" type="number" placeholder="Attempt ID">
+
+            <button onclick="viewAttempt()">View Attempt</button>
+        </section>
+
+        <!-- API Response -->
+        <section class="box">
+            <h2>API Response</h2>
+
+            <pre id="raw">No API requests made yet.</pre>
+        </section>
+
+    </main>
+
+    <footer>
+        Inbox Simulator | Faculty CMS
+    </footer>
+</body>
+
+</html>
