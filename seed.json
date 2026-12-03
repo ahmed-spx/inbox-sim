@@ -1,0 +1,34 @@
+{
+  "users": [
+    { "user_id": 1, "username": "prof", "password_hash": "$2b$10$W/Q3W1VoQsXlyWSEm4VG5u7ZMLYNrNOxQxhy4dNH00b5fBBawzExe", "fname": "Pat", "lname": "Morgan", "email": "prof@example.edu", "role": "faculty" },
+    { "user_id": 2, "username": "sam", "password_hash": "$2b$10$W/Q3W1VoQsXlyWSEm4VG5u7ZMLYNrNOxQxhy4dNH00b5fBBawzExe", "fname": "Sam", "lname": "Lee", "email": "sam@example.edu", "role": "student" },
+    { "user_id": 3, "username": "ana", "password_hash": "$2b$10$W/Q3W1VoQsXlyWSEm4VG5u7ZMLYNrNOxQxhy4dNH00b5fBBawzExe", "fname": "Ana", "lname": "Ruiz", "email": "ana@example.edu", "role": "student" }
+  ],
+  "sections": [
+    { "section_id": 1, "name": "SWE 3255-01", "faculty_id": 1, "student_ids": [2, 3] }
+  ],
+  "simulations": [
+    { "simulation_id": 1, "faculty_id": 1, "title": "Orders", "description": "Customer service role: handle a late order", "first_message_id": 1 }
+  ],
+  "categories": [
+    { "category_id": 1, "simulation_id": 1, "name": "Customer service" },
+    { "category_id": 2, "simulation_id": 1, "name": "Company hierarchy" }
+  ],
+  "messages": [
+    { "message_id": 1, "simulation_id": 1, "sender_name": "Dana Fox", "sender_title": "Customer", "subject": "Where is my order?", "body": "My order is two weeks late. What is going on?" },
+    { "message_id": 2, "simulation_id": 1, "sender_name": "Lee Park", "sender_title": "Shift Manager", "subject": "Re: late order", "body": "I saw you handled the late order. Did you log the refund?" },
+    { "message_id": 3, "simulation_id": 1, "sender_name": "John Jameson Jr.", "sender_title": "President", "subject": "Customer complaint", "body": "A customer emailed me directly. Why was this not escalated?" }
+  ],
+  "responses": [
+    { "response_id": 1, "message_id": 1, "answer_text": "Apologize and offer a refund", "next_message_id": 2, "scores": [ { "category_id": 1, "points": 10 }, { "category_id": 2, "points": -5 } ] },
+    { "response_id": 2, "message_id": 1, "answer_text": "Tell the customer to wait", "next_message_id": 3, "scores": [ { "category_id": 1, "points": -10 } ] },
+    { "response_id": 3, "message_id": 2, "answer_text": "Yes, logged it and told the customer", "next_message_id": null, "scores": [ { "category_id": 1, "points": 5 }, { "category_id": 2, "points": 8 } ] },
+    { "response_id": 4, "message_id": 2, "answer_text": "No, I will do it now", "next_message_id": null, "scores": [ { "category_id": 1, "points": 2 }, { "category_id": 2, "points": 3 } ] },
+    { "response_id": 5, "message_id": 3, "answer_text": "Apologize and escalate to my manager", "next_message_id": null, "scores": [ { "category_id": 1, "points": 3 }, { "category_id": 2, "points": 10 } ] },
+    { "response_id": 6, "message_id": 3, "answer_text": "Explain it was a shipping problem", "next_message_id": null, "scores": [ { "category_id": 2, "points": -5 } ] }
+  ],
+  "assignments": [
+    { "assignment_id": 1, "simulation_id": 1, "section_id": 1, "title": "Orders", "start_date": "2026-11-01T00:00:00Z", "due_date": "2026-12-15T23:59:00Z", "max_grade": 100 }
+  ],
+  "attempts": []
+}
