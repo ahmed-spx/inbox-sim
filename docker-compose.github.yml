@@ -1,0 +1,12 @@
+services:
+  app:
+    # downloads the code from github instead of using the local folder
+    build: https://github.com/ahmed-spx/inbox-sim.git#main
+    ports:
+      - "3000:3000"
+    volumes:
+      # keeps the database around even if the container gets rebuilt
+      - inbox-data:/app/data
+
+volumes:
+  inbox-data:
