@@ -1,0 +1,199 @@
+<html>
+
+<head>
+<title>
+    Inbox Simulator  Student Portal
+</title>
+
+<script src="stp.js" defer></script>
+
+</head>
+
+
+
+
+<body style="background-color: #f1f5f9; font-family: Arial, sans-serif; margin: 0; padding: 40px;">
+    
+
+
+<h1>
+    Inbox Simulator
+</h1>
+<hr>
+<div style="background-color: white; padding: 30px; width: 350px; margin: 50px auto;">
+
+
+<h2 style="text-align: center; color: #1e293b;">
+    Student Login
+
+
+</h2>
+
+<form id ="LoginForm" >
+
+<label for="username">Username</label>
+
+<input type="text" id="username" placeholder="Enter username " style="padding: 12px; width: 100%; box-sizing: border-box; margin-top: 8px;">
+
+
+<br>
+<br>
+<label for="pw">Password:</label>
+
+<input type="password" id="pw" placeholder="Enter Password " style="padding: 12px; width: 100%; box-sizing: border-box; margin-top: 8px;">
+
+<br>
+<br>
+<button type="submit"
+style="background-color: #1952cc; color: white; padding: 12px; width: 100%; border: none; cursor: pointer;"
+
+
+>Log In</button>
+</form>
+</div>
+
+<div id="dashboard" style="display: none; max-width: 1000px; margin: 40px auto;">
+
+<h2 style=" font-size: 28px">
+    Student Dashboard 
+    
+</h2>
+<hr>
+<br>
+<p  style="margin-bottom: 35px">
+    Welcome back Student
+</p>
+<h3>
+    My Assignments
+</h3>
+
+<div id="assignmentList" >
+
+
+</div>
+
+    
+
+
+</div>
+
+<div id="esim" style="display: none; max-width: 1000px; margin: 40px auto;">
+
+    <h2 style="font-size: 28px; color: #232933;">
+        Customer Service Simulation
+    </h2>
+
+    <hr>
+
+    <h3>Inbox</h3>
+    
+
+<div id="emailContent" style="background-color: white; padding: 25px; margin-top: 15px;">
+    
+    <h3>
+        New Email
+    </h3>
+
+
+    <p><strong>From:</strong> Customer Support Manager</p>
+
+    <p><strong>Subject:</strong> Customer Complaint</p>
+    
+    <hr>
+
+    
+    <p>
+        
+    </p>
+
+
+
+
+
+
+</div>
+
+<h3> Please Choose your Response </h3>
+<div style="background-color: white; padding: 25px;">
+
+    <form id="answerForm">
+
+        <div id="answerChoices"></div>
+
+
+        <br>
+
+        
+
+    <button type="submit" style="background-color: #238346; color: white; padding: 12px 20px; border: none; cursor: pointer; font-weight: bold;">
+        Submit Response 
+    </button>
+    </form>
+
+
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+<div id="results" style="display: none; max-width: 1000px; margin: 40px auto;">
+
+   <h2 style="font-size: 28px; color: #232933;">
+        Simulation Results
+    </h2>
+
+    <hr>
+
+    <div style="background-color: white; padding: 25px; margin-top: 20px;">
+
+        <h2 style="color: #58886a;">
+            Simulation Completed!
+        </h2>
+
+        <p>You have completed this simulation.</p>
+
+        <h3>Overall Score</h3>
+
+        <h2 id="totalScore">0 Points</h2>
+
+    </div>
+
+    <h3>Score Breakdown</h3>
+
+    <div id="scoreBreakdown" style="background-color: white; padding: 25px;">
+
+    </div>
+
+    <br>
+
+    <button id="returnDashboard" style="background-color: #238346; color: white; padding: 12px 20px; border: none; cursor: pointer; font-weight: bold;">
+        Return to Dashboard
+    </button>
+
+</div>
+
+
+
+
+
+
+
+</body>
+
+</html>
