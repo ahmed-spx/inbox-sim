@@ -1,7 +1,6 @@
 // test/smoke.js — calls every main endpoint once and checks the reply.
-//
+
 // Run with server up. npm test (or: docker compose exec app npm test)
-//
 
 const BASE = process.env.BASE_URL || 'http://localhost:3000/v1';
 let failures = 0;
@@ -23,12 +22,14 @@ function check(name, condition, reply) {
     }
 }
 
-(async () => {
-    // ----- Student side (Client API Standard) ----- //
 
+    //======== Client API Student side (routes/student.js) ========
+
+(async () => {
+    
     let r = await call('POST', '/login/', { username: 'sam', password: 'password' });
-    check('student login', r.status === 200 && r.student_id === 2, r);
-    const sid = r.student_id;
+    check('student login', r.status === 200 && r.user_id === 2, r);
+    const sid = r.user_id;
 
     r = await call('POST', '/login/', { username: 'sam', password: 'wrong' });
     check('bad password rejected', r.status === 401, r);
@@ -40,7 +41,6 @@ function check(name, condition, reply) {
     check('list my scenarios', r.array.length >= 1, r);
     const scenario = r.array[0].scenario_id;
 
-    //
     r = await call('GET', `/students/${sid}/scenarios/${scenario}`);
     check('scenario detail', r.name === 'Orders' && 'startdata' in r, r);
 
@@ -72,20 +72,23 @@ function check(name, condition, reply) {
     });
     check('answer 3 → finished', r.finished === true, r);
 
-    r = await call('POST', `/results/${scenario}`, { student_id: sid, attempt_id: attempt });
-    check(
-        'results graphic',
-        typeof r.graphic === 'string' && r.scores[0].points === 15 && r.scores[1].points === 3,
-        r
-    );
+    r = await call('POST', `/results/${scenario}`, {
+        student_id: sid,
+        attempt_id: attempt,
+    });
+    check('results scores', r.scores && r.scores['Customer service'] === 15 && r.scores['Company hierarchy'] === 3, r);
 
-    // ----- Faculty side (CMS) ----- //
+
+    //======== Faculty side (routes/cms.js) ========
 
     r = await call('POST', '/cms/login/', { username: 'prof', password: 'password' });
     check('faculty login', r.faculty_id === 1, r);
     const fid = r.faculty_id;
 
-    r = await call('POST', '/cms/simulations/', { faculty_id: fid, title: 'Smoke test sim' });
+    r = await call('POST', '/cms/simulations/', {
+        faculty_id: fid,
+        title: 'Smoke test sim',
+    });
     check('create simulation', r.simulation_id > 0, r);
     const sim = r.simulation_id;
 
@@ -108,7 +111,6 @@ function check(name, condition, reply) {
     check('create response with score', r.response_id > 0, r);
 
     r = await call('PATCH', `/cms/messages/${msg}`, { subject: 'Hello again' });
-
     r = await call('GET', `/cms/simulations/${sim}`);
     check(
         'simulation tree + patch worked',
@@ -116,7 +118,10 @@ function check(name, condition, reply) {
         r
     );
 
-    r = await call('POST', '/cms/sections/', { faculty_id: fid, name: 'Smoke section' });
+    r = await call('POST', '/cms/sections/', {
+        faculty_id: fid,
+        name: 'Smoke section',
+    });
     const sec = r.section_id;
 
     r = await call('POST', `/cms/sections/${sec}/students/`, { student_ids: [2, 3] });
@@ -134,7 +139,7 @@ function check(name, condition, reply) {
     check('results per student', sam && sam.status === 'completed' && sam.total === 18, r);
 
     r = await call('GET', `/cms/attempts/${attempt}`);
-    check('attempt detail', r.steps.length === 2, r);
+    check('attempt detail', r.steps.length === 2 && r.steps[0].subject === 'Where is my order?', r);
 
     console.log(failures === 0 ? '\nAll checks passed.' : `\n${failures} check(s) failed.`);
     process.exit(failures === 0 ? 0 : 1);
