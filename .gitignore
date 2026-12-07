@@ -2,7 +2,6 @@ node_modules/
 data/
 
 # Dependencies
-node_modules/
 
 # Environment variables (keep secrets out of Git)
 .env
